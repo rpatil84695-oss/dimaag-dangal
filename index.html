@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>दिमाग़ दंगल</title>
+<meta name="claude:search" content="दिमाग़ दंगल is a Hindi brain-training game with three quick challenges: a memory sequence game, a 45-second math sprint, and a number pattern puzzle. Each game gets harder as you score, and your best scores are remembered on your device. It looks like a bold, colourful puzzle app, similar to Lumosity or Simon.">
+<style>
+:root{--bg:#f5f1fa;--ink:#1d1533;--card:#ffffff;--line:#d9cfe8;--a:#6d28d9;--b:#e8590c;--c:#0f9d8a;--ok:#12805c;--bad:#c92a2a;--mute:#6b6085;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150f26;--ink:#f1ecfb;--card:#211838;--line:#3a2d5c;--a:#a78bfa;--b:#fb923c;--c:#2dd4bf;--ok:#4ade80;--bad:#f87171;--mute:#a498c4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150f26;--ink:#f1ecfb;--card:#211838;--line:#3a2d5c;--a:#a78bfa;--b:#fb923c;--c:#2dd4bf;--ok:#4ade80;--bad:#f87171;--mute:#a498c4;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2","Noto Sans Devanagari","Mangal",system-ui,sans-serif;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:2.4rem;margin:8px 0 2px;line-height:1.1;color:var(--a)}
+.sub{color:var(--mute);margin:0 0 20px}
+.menu button.g{display:flex;width:100%;align-items:center;gap:14px;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px;font:inherit;cursor:pointer}
+.menu button.g:hover,.menu button.g:focus-visible{border-color:var(--a);outline:none}
+.ic{font-size:2rem;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none}
+.g b{font-size:1.2rem;display:block}.g span.d{color:var(--mute);font-size:.9rem}.g em{margin-left:auto;font-style:normal;color:var(--b);font-weight:700;white-space:nowrap}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:700}
+.back{background:none;border:0;color:var(--a);font:inherit;font-weight:700;cursor:pointer;padding:6px 0}
+.stat{color:var(--mute)}.stat b{color:var(--ink);font-size:1.2rem}
+.msg{text-align:center;min-height:2em;font-size:1.1rem;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cell{aspect-ratio:1;border-radius:18px;border:0;background:var(--line);cursor:pointer;transition:transform .1s,background .1s}
+.cell.on{background:var(--b);transform:scale(1.06)}
+.cell.good{background:var(--c)}.cell.err{background:var(--bad)}
+.q{font-size:2.6rem;text-align:center;margin:10px 0 18px;font-weight:800}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font:inherit;font-size:1.5rem;font-weight:700;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--a);outline:none}
+.opt.good{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.err{background:var(--bad);color:#fff;border-color:var(--bad)}
+.time{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}.time i{display:block;height:100%;background:var(--b);width:100%}
+.cta{display:block;width:100%;font:inherit;font-size:1.2rem;font-weight:700;background:var(--a);color:#fff;border:0;border-radius:16px;padding:14px;margin-top:16px;cursor:pointer}
+.end{text-align:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px;margin-top:10px}
+.end .big{font-size:3.4rem;font-weight:800;color:var(--b);line-height:1}
+.hidden{display:none}
+.lang{display:flex;gap:6px;justify-content:flex-end}.lang button{font:inherit;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:4px 12px;cursor:pointer}.lang button.s{background:var(--a);color:#fff;border-color:var(--a)}
+.daily{background:var(--a);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px;width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.daily b{font-size:1.15rem;display:block}.daily span{opacity:.9;font-size:.9rem}.daily.done{opacity:.65}
+.share{display:block;text-align:center;text-decoration:none;font-weight:700;background:#128c7e;color:#fff;border-radius:16px;padding:14px;margin-top:12px}
+#ad{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="menu" class="menu">
+<div class="lang" id="lang"></div>
+<h1 id="t-title"></h1>
+<p class="sub" id="t-sub"></p>
+<button class="daily" id="daily"><span style="font-size:2rem">📅</span><span><b id="t-daily"></b><span id="t-dailyd"></span></span></button>
+<button class="g" data-g="mem"><span class="ic" style="background:color-mix(in srgb,var(--b) 25%,transparent)">🧩</span><span><b id="t-mem"></b><span class="d" id="t-memd"></span></span><em id="bm"></em></button>
+<button class="g" data-g="math"><span class="ic" style="background:color-mix(in srgb,var(--c) 25%,transparent)">⚡</span><span><b id="t-math"></b><span class="d" id="t-mathd"></span></span><em id="bg"></em></button>
+<button class="g" data-g="pat"><span class="ic" style="background:color-mix(in srgb,var(--a) 25%,transparent)">🔢</span><span><b id="t-pat"></b><span class="d" id="t-patd"></span></span><em id="bp"></em></button>
+<div id="ad"><!-- AdMob/AdSense banner slot --></div>
+</section>
+<section id="game" class="hidden">
+<div class="bar"><button class="back" id="back"></button><span class="stat"><span id="t-score"></span> <b id="sc">0</b></span></div>
+<div id="area"></div>
+</section>
+</main>
+<script>
+var TX={hi:{title:"दिमाग़ दंगल",sub:"रोज़ 5 मिनट, दिमाग़ तेज़। सब उम्र के लिए।",mem:"याददाश्त",memd:"क्रम देखो, वही दोहराओ",math:"गणित की दौड़",mathd:"45 सेकंड में जितने हल करो",pat:"पैटर्न पहेली",patd:"अगली संख्या क्या? 3 जानें",best:"सर्वश्रेष्ठ ",back:"← वापस",score:"स्कोर",watch:"ध्यान से देखो…",turn:"अब तुम्हारी बारी",great:"शाबाश! ✔",e1:"तुमने {n} लंबा क्रम देखा था",e2:"45 सेकंड में सही जवाब",e3:"सही पैटर्न पहचाने",again:"फिर से खेलो",rec:"🎉 नया रिकॉर्ड!",bst:"सर्वश्रेष्ठ: ",share:"WhatsApp पर चुनौती भेजो",sh:"मैंने दिमाग़ दंगल में {g} में {n} स्कोर किया! क्या तुम हरा सकते हो?",daily:"आज की चुनौती",dd:"हर दिन एक नया खेल, सबके लिए वही सवाल",dn:"आज की चुनौती पूरी ✔ कल फिर आओ",m3:"−3 सेकंड",lives:"जानें: ",st:"लगातार"},
+mr:{title:"दिमाग दंगल",sub:"रोज ५ मिनिटे, मेंदू तल्लख. सर्व वयोगटांसाठी.",mem:"स्मरणशक्ती",memd:"क्रम पाहा, तोच पुन्हा करा",math:"गणिताची शर्यत",mathd:"४५ सेकंदांत जितके सोडवा",pat:"पॅटर्न कोडे",patd:"पुढची संख्या कोणती? ३ संधी",best:"सर्वोत्तम ",back:"← मागे",score:"स्कोअर",watch:"नीट पाहा…",turn:"आता तुमची पाळी",great:"शाब्बास! ✔",e1:"तुम्ही {n} लांबीचा क्रम पाहिला",e2:"४५ सेकंदांत बरोबर उत्तरे",e3:"बरोबर ओळखलेले पॅटर्न",again:"पुन्हा खेळा",rec:"🎉 नवा विक्रम!",bst:"सर्वोत्तम: ",share:"WhatsApp वर आव्हान पाठवा",sh:"मी दिमाग दंगलमध्ये {g} मध्ये {n} स्कोअर केला! तुम्ही हरवू शकता का?",daily:"आजचे आव्हान",dd:"रोज एक नवा खेळ, सर्वांसाठी तेच प्रश्न",dn:"आजचे आव्हान पूर्ण ✔ उद्या पुन्हा या",m3:"−३ सेकंद",lives:"संधी: ",st:"सलग"},
+en:{title:"Dimaag Dangal",sub:"5 minutes a day to sharpen your mind. For all ages.",mem:"Memory",memd:"Watch the order, repeat it",math:"Math sprint",mathd:"Solve as many as you can in 45 s",pat:"Number patterns",patd:"What comes next? 3 lives",best:"Best ",back:"← Back",score:"Score",watch:"Watch closely…",turn:"Your turn",great:"Nice! ✔",e1:"You saw a sequence of {n}",e2:"correct answers in 45 seconds",e3:"patterns solved",again:"Play again",rec:"🎉 New record!",bst:"Best: ",share:"Challenge a friend on WhatsApp",sh:"I scored {n} in {g} on Dimaag Dangal! Can you beat me?",daily:"Today’s challenge",dd:"A new game every day, same puzzle for everyone",dn:"Today’s challenge done ✔ Come back tomorrow",m3:"−3 s",lives:"Lives: ",st:"in a row"}},
+lang="hi",daySeed=0,isDaily=false;
+try{lang=localStorage.getItem("dd-lang")||((navigator.language||"").slice(0,2)==="mr"?"mr":(navigator.language||"").slice(0,2)==="en"?"en":"hi")}catch(e){}
+function tr(k,o){var v=TX[lang][k]||k;for(var x in o)v=v.replace("{"+x+"}",o[x]);return v}
+var GN=function(g){return tr(g)};
+function today(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+var dayGame=["mem","math","pat"][today()%3];
+function srand(){daySeed=(daySeed*1664525+1013904223)%4294967296;return daySeed/4294967296}
+function applyLang(){var L=TX[lang];["title","sub","mem","memd","math","mathd","pat","patd","daily"].forEach(function(k){$("t-"+k).textContent=L[k]});
+$("t-dailyd").textContent=(dailyDone()?L.dn:L.dd+" · "+L[dayGame]);$("daily").classList.toggle("done",dailyDone());
+$("back").textContent=L.back;$("t-score").textContent=L.score;document.documentElement.lang=lang;
+$("lang").innerHTML="";[["hi","हिं"],["mr","मराठी"],["en","EN"]].forEach(function(p){var b=document.createElement("button");b.textContent=p[1];b.className=p[0]===lang?"s":"";b.onclick=function(){lang=p[0];try{localStorage.setItem("dd-lang",lang)}catch(e){}applyLang();showBest()};$("lang").appendChild(b)})}
+function dailyDone(){try{return localStorage.getItem("dd-day")==String(today())}catch(e){return false}}
+var $=function(i){return document.getElementById(i)},area=$("area"),best={mem:0,math:0,pat:0},timers=[],cur=null,score=0;
+try{var s=localStorage.getItem("dd-best");if(s)best=Object.assign(best,JSON.parse(s))}catch(e){}
+function saveBest(){try{localStorage.setItem("dd-best",JSON.stringify(best))}catch(e){}}
+function showBest(){[["bm","mem"],["bg","math"],["bp","pat"]].forEach(function(p){$(p[0]).textContent=best[p[1]]?tr("best")+best[p[1]]:""});applyLang()}
+function clear(){timers.forEach(function(t){clearTimeout(t);clearInterval(t)});timers=[]}
+function later(f,ms){var t=setTimeout(f,ms);timers.push(t);return t}
+function setScore(n){score=n;$("sc").textContent=n}
+function rnd(a,b){return Math.floor((isDaily?srand():Math.random())*(b-a+1))+a}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function open(g,d){clear();cur=g;isDaily=!!d;if(d)daySeed=today();$("menu").classList.add("hidden");$("game").classList.remove("hidden");setScore(0);({mem:mem,math:math,pat:pat})[g]()}
+function home(){clear();$("game").classList.add("hidden");$("menu").classList.remove("hidden");showBest()}
+function finish(text){clear();var nb=score>best[cur]&&!isDaily;if(nb){best[cur]=score;saveBest()}if(isDaily){try{localStorage.setItem("dd-day",String(today()))}catch(e){}}var wa="https://wa.me/?text="+encodeURIComponent(tr("sh",{g:tr(cur),n:score})+" "+location.href.split("#")[0]);
+area.innerHTML='<div class="end"><div class="big">'+score+'</div><p>'+text+'</p><p><b>'+(nb?tr("rec"):tr("bst")+best[cur])+'</b></p></div><a class="share" target="_blank" rel="noopener" href="'+wa+'">'+tr("share")+'</a><button class="cta" id="again">'+tr("again")+'</button>';
+$("again").onclick=function(){open(cur)}}
+document.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){open(b.dataset.g)}});
+$("back").onclick=home;$("daily").onclick=function(){if(!dailyDone())open(dayGame,true)};
+
+function mem(){var seq=[],pos=0,lock=true;
+area.innerHTML='<div class="msg" id="m"></div><div class="grid" id="gr"></div>';
+var gr=$("gr"),m=$("m"),cells=[];
+for(var i=0;i<9;i++){(function(i){var c=document.createElement("button");c.className="cell";c.setAttribute("aria-label","खाना "+(i+1));c.onclick=function(){tap(i)};gr.appendChild(c);cells.push(c)})(i)}
+function flash(i,cls,ms){cells[i].classList.add(cls);later(function(){cells[i].classList.remove(cls)},ms)}
+function round(){seq.push(rnd(0,8));pos=0;lock=true;m.textContent=tr("watch");var gap=Math.max(280,600-seq.length*25);
+seq.forEach(function(v,k){later(function(){flash(v,"on",gap-100)},700+k*gap)});
+later(function(){lock=false;m.textContent=tr("turn")},700+seq.length*gap)}
+function tap(i){if(lock)return;
+if(i===seq[pos]){flash(i,"good",200);pos++;if(pos===seq.length){setScore(seq.length);lock=true;m.textContent=tr("great");later(round,800)}}
+else{lock=true;flash(i,"err",400);later(function(){finish(tr("e1",{n:seq.length}))},600)}}
+round()}
+
+function math(){var left=45,streak=0,ans,lock=false;
+area.innerHTML='<div class="time"><i id="tb"></i></div><div class="msg" id="m"></div><div class="q" id="q"></div><div class="opts" id="o"></div>';
+var tb=$("tb"),m=$("m");
+var iv=setInterval(function(){left-=0.1;tb.style.width=Math.max(0,left/45*100)+"%";if(left<=0)finish(tr("e2"))},100);timers.push(iv);
+function next(){lock=false;var L=Math.min(4,1+Math.floor(score/5)),a,b,op=["+","−","×"][rnd(0,L>1?2:1)];
+if(op==="×"){a=rnd(2,3+L*2);b=rnd(2,9);ans=a*b}else if(op==="+"){a=rnd(5,20*L);b=rnd(5,20*L);ans=a+b}else{a=rnd(10,25*L);b=rnd(3,a-1);ans=a-b}
+$("q").textContent=a+" "+op+" "+b+" = ?";
+var set={};set[ans]=1;while(Object.keys(set).length<4){var w=ans+rnd(-10,10);if(w>=0&&w!==ans)set[w]=1}
+var o=$("o");o.innerHTML="";shuffle(Object.keys(set).map(Number)).forEach(function(v){var bt=document.createElement("button");bt.className="opt";bt.textContent=v;bt.onclick=function(){pick(bt,v)};o.appendChild(bt)})}
+function pick(bt,v){if(lock)return;lock=true;
+if(v===ans){bt.classList.add("good");streak++;setScore(score+1);m.textContent=streak>2?"🔥 "+streak+" "+tr("st"):"";if(streak%5===0)left=Math.min(45,left+2)}
+else{bt.classList.add("err");streak=0;left-=3;m.textContent=tr("m3")}
+later(next,250)}
+next()}
+
+function pat(){var lives=3;
+area.innerHTML='<div class="msg" id="m"></div><div class="q" id="q"></div><div class="opts" id="o"></div>';
+var m=$("m");
+function life(){m.textContent=tr("lives")+"❤️".repeat(lives)+"🖤".repeat(3-lives)}
+function make(){var L=Math.min(4,Math.floor(score/3)),t=rnd(0,L>1?3:L),s=[],a=rnd(1,9),d=rnd(2,9);
+if(t===0){for(var i=0;i<5;i++)s.push(a+d*i)}
+else if(t===1){a=rnd(1,4);d=rnd(2,3);for(var i=0;i<5;i++)s.push(a*Math.pow(d,i))}
+else if(t===2){a=rnd(1,5);for(var i=0;i<5;i++)s.push((a+i)*(a+i))}
+else{var x=rnd(1,5),y=rnd(2,4),z=rnd(1,3),v=a;for(var i=0;i<5;i++){s.push(v);v+=i%2?z:x*y}}
+return s}
+function next(){var s=make(),ans=s.pop(),lock=false;
+$("q").textContent=s.join(", ")+", ?";life();
+var set={};set[ans]=1;while(Object.keys(set).length<4){var w=ans+rnd(-8,8);if(w>0&&w!==ans)set[w]=1}
+var o=$("o");o.innerHTML="";shuffle(Object.keys(set).map(Number)).forEach(function(v){var bt=document.createElement("button");bt.className="opt";bt.textContent=v;
+bt.onclick=function(){if(lock)return;lock=true;
+if(v===ans){bt.classList.add("good");setScore(score+1);later(next,500)}
+else{bt.classList.add("err");lives--;life();if(lives<=0)later(function(){finish(tr("e3"))},700);else later(next,700)}};o.appendChild(bt)})}
+next()}
+showBest();
+</script>
+</body>
+</html>
